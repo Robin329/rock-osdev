@@ -1,3 +1,4 @@
+#include <module/hwtest.h>
 #include <common.h>
 #include <sysreg_base.h>
 #include <asm/sysreg.h>
@@ -219,3 +220,12 @@ void module_gicv3_test_help(void)
 	printf("gicv3 test 0       - Gicv3 Register Dump\n");
 }
 
+
+#ifdef CONFIG_CMD_HWTEST
+static int gicv3_hwtest_regs(int argc, char *const argv[])
+{
+	return gicv3_register_dump_test();
+}
+
+ROCK_HW_TEST(gicv3, regs, 0, 0, gicv3_hwtest_regs, "Dump GICv3 registers");
+#endif

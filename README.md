@@ -39,6 +39,10 @@ $ ./make.sh rock_defconfig
 $ ./make.sh
 ```
 
+## Hardware tests
+
+See [adding and running hardware tests](docs/hardware-tests.md).
+
 ## Run
 First you need to enter uboot. This environment depends on tftp driver and network card driver. Please confirm whether these two environments are ok before burning.
 ```sh
