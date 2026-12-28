@@ -3,3 +3,4 @@
 obj-y        += uart/
 obj-y        += gicv3/
 obj-$(CONFIG_TIMER_HWTEST) += timer/
+obj-$(CONFIG_EL_HWTEST) += el/

@@ -24,4 +24,11 @@ config TIMER_HWTEST
 	help
 	  Test the physical counter and the EL2 timer interrupt.
 
+config EL_HWTEST
+	bool "AArch64 exception level round-trip tests"
+	depends on ARM64 && CMD_HWTEST
+	default y
+	help
+	  Test controlled transitions between EL2, EL1 and EL0.
+
 endmenu
