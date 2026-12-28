@@ -79,6 +79,7 @@
 #define HCR_EL2_RW_AARCH64	(1 << 31) /* EL1 is AArch64                   */
 #define HCR_EL2_RW_AARCH32	(0 << 31) /* Lower levels are AArch32         */
 #define HCR_EL2_HCD_DIS		(1 << 29) /* Hypervisor Call disabled         */
+#define HCR_EL2_IMO             (1 << 4)  /* Route physical IRQs to EL2 */
 
 /*
  * CPACR_EL1 bits definitions

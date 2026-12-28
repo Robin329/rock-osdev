@@ -4,6 +4,7 @@
 #include <cpu_func.h>
 #include <irq_func.h>
 #include <asm/system.h>
+#include <asm/sysreg.h>
 
 extern unsigned long __section_irq_table_start;
 extern unsigned long __section_irq_table_end;
@@ -59,6 +60,13 @@ static void irq_table_init(void)
 int interrupt_init(void)
 {
 	local_irq_disable();
+#if defined(CONFIG_ARM64) && defined(CONFIG_GICV3_TEST)
+	/* RockOS handles physical interrupts at its current exception level. */
+	if (current_el() == 2) {
+		write_sysreg(read_sysreg(hcr_el2) | HCR_EL2_IMO, hcr_el2);
+		isb();
+	}
+#endif
 #if defined(CONFIG_GICV3_TEST) || defined(CONFIG_GICV2_TEST)
 	gic_init();
 	irq_table_init();

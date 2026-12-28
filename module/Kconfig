@@ -17,4 +17,11 @@ menu "Module driver"
 	source "module/gicv3/Kconfig"
 	endif
 
+config TIMER_HWTEST
+	bool "Arm architectural timer hardware tests"
+	depends on ARM64 && GICV3_TEST && CMD_HWTEST
+	default y
+	help
+	  Test the physical counter and the EL2 timer interrupt.
+
 endmenu
